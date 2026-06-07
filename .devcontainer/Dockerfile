@@ -55,12 +55,14 @@ RUN wget -qO- \
     https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1/binrel/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi.tar.xz \
     | tar -xJ -C /opt
 
-ENV PATH="/opt/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin:${PATH}"
+ARG NEOVIM_VERSION=v0.11.7
 
-RUN git clone --depth 1 https://github.com/neovim/neovim.git /opt/neovim && \
-    make -C /opt/neovim CMAKE_BUILD_TYPE=RelWithDebInfo && \
+RUN git clone --depth 1 --branch ${NEOVIM_VERSION} \
+    https://github.com/neovim/neovim.git /opt/neovim && \
+    make -C /opt/neovim CMAKE_BUILD_TYPE=RelWithDebInfo \
+        CMAKE_INSTALL_PREFIX=/home/${USERNAME}/.neovim && \
     make -C /opt/neovim install && \
-    rm -rf /opt/neovim/.git
+    chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.neovim
 
 RUN mkdir -p /home/${USERNAME}/.tmux/plugins && \
     git clone https://github.com/tmux-plugins/tpm.git /home/${USERNAME}/.tmux/plugins/tpm && \
@@ -71,7 +73,7 @@ RUN git clone https://github.com/ajeetdsouza/zoxide.git /opt/zoxide && \
     ./install.sh --bin-dir "/home/${USERNAME}/.local/bin" && \
     chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.local
 
+ENV PATH="/opt/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin:${PATH}"
 COPY --chown=${USERNAME}:${USERNAME} resources/bashrc /home/${USERNAME}/.bashrc
-
 USER ${USERNAME}
 WORKDIR /workspaces
