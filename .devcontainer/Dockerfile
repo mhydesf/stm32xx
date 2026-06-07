@@ -10,6 +10,14 @@ RUN groupadd --gid "${GID}" "${USERNAME}" && \
     useradd --uid "${UID}" --gid "${GID}" --create-home --shell /bin/bash "${USERNAME}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    locales \
+    && locale-gen en_US.UTF-8
+
+ENV LANG=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    sudo \
     build-essential \
     cmake \
     ninja-build \
@@ -27,13 +35,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xz-utils \
     ca-certificates \
     htop \
-    xsel \
     keychain \
     vim \
     ripgrep \
     fzf \
     gettext \
     pkg-config \
+    tmux \
+    bash-completion \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
@@ -52,6 +61,15 @@ RUN git clone --depth 1 https://github.com/neovim/neovim.git /opt/neovim && \
     make -C /opt/neovim CMAKE_BUILD_TYPE=RelWithDebInfo && \
     make -C /opt/neovim install && \
     rm -rf /opt/neovim/.git
+
+RUN mkdir -p /home/${USERNAME}/.tmux/plugins && \
+    git clone https://github.com/tmux-plugins/tpm.git /home/${USERNAME}/.tmux/plugins/tpm && \
+    chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.tmux
+
+RUN git clone https://github.com/ajeetdsouza/zoxide.git /opt/zoxide && \
+    cd /opt/zoxide && \
+    ./install.sh --bin-dir "/home/${USERNAME}/.local/bin" && \
+    chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.local
 
 COPY --chown=${USERNAME}:${USERNAME} resources/bashrc /home/${USERNAME}/.bashrc
 

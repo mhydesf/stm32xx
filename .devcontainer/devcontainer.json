@@ -1,5 +1,6 @@
 {
     "name": "stm32-dev",
+    "containerName": "stm32-dev",
     "build": {
         "dockerfile": "Dockerfile",
         "args": {
@@ -12,6 +13,7 @@
     "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "mounts": [
-        "source=${localEnv:HOME}/.config/nvim,target=/home/${localEnv:USER}/.config/nvim,type=bind"
+        "source=${localEnv:HOME}/.config/nvim,target=/home/${localEnv:USER}/.config/nvim,type=bind",
+        "source=${localEnv:HOME}/.tmux.conf,target=/home/${localEnv:USER}/.tmux.conf,type=bind"
     ]
 }

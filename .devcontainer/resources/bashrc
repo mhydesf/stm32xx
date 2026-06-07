@@ -126,8 +126,10 @@ WHITE='\[\033[00m\]'
 parse_git_branch() {
 	git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
 }
-export PS1="${BLUE}dev ${GREEN}\W${YELLOW}\$(parse_git_branch)${WHITE} 󰑄  "
+export PS1="${BLUE}dev ${GREEN}\W${YELLOW}\$(parse_git_branch)${WHITE} ~ "
 
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
 export LANGUAGE=en_US:en
 
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
@@ -137,5 +139,9 @@ export PATH=/opt/CMake/bin:$PATH
 
 set -o vi
 
+eval "$(zoxide init bash)"
+
 alias vim=nvim
 alias c=clear
+alias cd=z
+alias tmux="tmux new-session -A -s main"
