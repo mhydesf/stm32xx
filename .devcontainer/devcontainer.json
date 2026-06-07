@@ -1,0 +1,17 @@
+{
+    "name": "stm32-dev",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "args": {
+            "USERNAME": "${localEnv:USER}",
+            "UID": "${localEnv:UID}",
+            "GID": "${localEnv:GID}"
+        }
+    },
+    "remoteUser": "${localEnv:USER}",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "mounts": [
+        "source=${localEnv:HOME}/.config/nvim,target=/home/${localEnv:USER}/.config/nvim,type=bind"
+    ]
+}
