@@ -8,7 +8,7 @@
       "binaryDir": "${sourceDir}/build/native",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/toolchain/native.toolchain",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain/native.toolchain",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "CPM_SOURCE_CACHE": "${sourceDir}/cpm_cache"
       }
@@ -20,7 +20,7 @@
       "binaryDir": "${sourceDir}/build/stm32",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/toolchain/arm-none-eabi.toolchain",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain/arm-none-eabi.toolchain",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "CPM_SOURCE_CACHE": "${sourceDir}/cpm_cache"
       }
