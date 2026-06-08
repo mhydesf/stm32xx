@@ -1,0 +1,5 @@
+if(PLATFORM STREQUAL "x86")
+    add_subdirectory(x86)
+elseif(PLATFORM STREQUAL "stm32h7")
+    add_subdirectory(stm32h7xx)
+endif()

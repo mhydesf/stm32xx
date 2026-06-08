@@ -12,12 +12,14 @@ CPMAddPackage(
     DOWNLOAD_ONLY YES
 )
 
-add_library(stm32h7-core INTERFACE)
+add_library(stm32h7-core
+    INTERFACE
+)
 
 target_include_directories(stm32h7-core
     SYSTEM INTERFACE
-        "${cmsis_core_SOURCE_DIR}/CMSIS/Core/Include"
-        "${cmsis_device_h7_SOURCE_DIR}/Include"
+        ${cmsis_core_SOURCE_DIR}/CMSIS/Core/Include
+        ${cmsis_device_h7_SOURCE_DIR}/Include
 )
 
 target_compile_definitions(stm32h7-core
